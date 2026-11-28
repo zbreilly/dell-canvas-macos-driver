@@ -6,7 +6,7 @@
     <true/>
     <key>com.apple.developer.driverkit.userclient-access</key>
     <array>
-        <string>com.zacharyreilly.dellcanvas.driver.hid</string>
+        <string>io.github.zbreilly.canvas27.dext</string>
     </array>
 </dict>
 </plist>

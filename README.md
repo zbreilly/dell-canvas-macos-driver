@@ -25,13 +25,13 @@ The Dell Canvas 27 pairs two USB HID input controllers inside its built-in USB h
 
 ## Required DriverKit Entitlements
 
-- **DriverKit `.dext` (`com.zacharyreilly.dellcanvas.driver.hid`):**
+- **DriverKit `.dext` (`io.github.zbreilly.canvas27.dext`):**
   - `com.apple.developer.driverkit`
   - `com.apple.developer.driverkit.transport.hid`
   - `com.apple.developer.driverkit.family.hid.eventservice`
-- **Host App (`com.zacharyreilly.dellcanvas.app`):**
+- **Host App (`io.github.zbreilly.canvas27`):**
   - `com.apple.developer.system-extension.install`
-  - `com.apple.developer.driverkit.userclient-access` → `["com.zacharyreilly.dellcanvas.driver.hid"]`
+  - `com.apple.developer.driverkit.userclient-access` → `["io.github.zbreilly.canvas27.dext"]`
 
 ## License
 

@@ -30,7 +30,7 @@ struct DriverServiceStatus {
 
 @MainActor
 final class DriverManager: NSObject, ObservableObject, OSSystemExtensionRequestDelegate {
-    static let dextBundleIdentifier = "com.zacharyreilly.dellcanvas.driver.hid"
+    static let dextBundleIdentifier = "io.github.zbreilly.canvas27.dext"
 
     @Published var extensionStatus: String = "Ready to install"
     @Published var extensionBusy: Bool = false

@@ -1,6 +1,6 @@
 # Dell Canvas 27 — Native macOS 27 HIDDriverKit Driver
 
-This Xcode project builds a **native macOS HIDDriverKit System Extension (`com.dellcanvas.driver.hid.dext`)** embedded inside a SwiftUI host app (**`DellCanvasApp.app`**).
+This Xcode project builds a **native macOS HIDDriverKit System Extension (`io.github.zbreilly.canvas27.dext.dext`)** embedded inside a SwiftUI host app (**`DellCanvasApp.app`**).
 
 ## Architecture
 
@@ -32,15 +32,14 @@ Matches both USB HID interfaces of the Dell Canvas 27 (KV2718D) directly in `IOH
 2. **Sign into your Apple Developer account in Xcode:**
    Open **Xcode → Settings → Accounts** and sign in with your Apple ID.
 3. **Request DriverKit entitlements (for SIP-enabled macOS):**
-   At [developer.apple.com/system-extensions](https://developer.apple.com/system-extensions/), request these entitlements for your Team ID and bundle IDs (`com.dellcanvas.app` and `com.dellcanvas.driver.hid`, or your own reverse-DNS bundle IDs):
-   - Host App:
+   At [developer.apple.com/system-extensions](https://developer.apple.com/system-extensions/), request these entitlements for your Team ID and bundle IDs (`io.github.zbreilly.canvas27` and `io.github.zbreilly.canvas27.dext`):
+   - Host App (`io.github.zbreilly.canvas27`):
      - `com.apple.developer.system-extension.install`
      - `com.apple.developer.driverkit.userclient-access`
-   - DriverKit `.dext`:
+   - DriverKit `.dext` (`io.github.zbreilly.canvas27.dext`):
      - `com.apple.developer.driverkit`
      - `com.apple.developer.driverkit.transport.hid`
      - `com.apple.developer.driverkit.family.hid.eventservice`
-     - `com.apple.developer.driverkit.allow-any-userclient-access`
    *(For immediate local development while waiting for Apple entitlement approval, you can test with SIP disabled and `systemextensionsctl developer on`.)*
 4. **Open and build in Xcode:**
    ```bash

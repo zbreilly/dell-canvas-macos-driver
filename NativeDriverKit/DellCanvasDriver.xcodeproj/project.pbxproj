@@ -11,7 +11,7 @@
 		100000020000000000000001 /* DriverManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000020000000000000001 /* DriverManager.swift */; };
 		100000030000000000000001 /* SystemExtensions.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000030000000000000001 /* SystemExtensions.framework */; };
 		100000040000000000000001 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000040000000000000001 /* IOKit.framework */; };
-		100000050000000000000001 /* com.dellcanvas.driver.hid.dext in Embed System Extensions */ = {isa = PBXBuildFile; fileRef = 200000200000000000000001 /* com.dellcanvas.driver.hid.dext */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		100000050000000000000001 /* io.github.zbreilly.canvas27.dext.dext in Embed System Extensions */ = {isa = PBXBuildFile; fileRef = 200000200000000000000001 /* io.github.zbreilly.canvas27.dext.dext */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		100000100000000000000001 /* DellCanvasUserClient.iig in Sources */ = {isa = PBXBuildFile; fileRef = 200000100000000000000001 /* DellCanvasUserClient.iig */; };
 		100000110000000000000001 /* DellCanvasTouchDriver.iig in Sources */ = {isa = PBXBuildFile; fileRef = 200000110000000000000001 /* DellCanvasTouchDriver.iig */; };
 		100000120000000000000001 /* DellCanvasPenDriver.iig in Sources */ = {isa = PBXBuildFile; fileRef = 200000120000000000000001 /* DellCanvasPenDriver.iig */; };
@@ -39,7 +39,7 @@
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Library/SystemExtensions";
 			dstSubfolderSpec = 16;
 			files = (
-				100000050000000000000001 /* com.dellcanvas.driver.hid.dext in Embed System Extensions */,
+				100000050000000000000001 /* io.github.zbreilly.canvas27.dext.dext in Embed System Extensions */,
 			);
 			name = "Embed System Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -66,7 +66,7 @@
 		200000190000000000000001 /* DellCanvasHIDDriver.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DellCanvasHIDDriver.entitlements; sourceTree = "<group>"; };
 		2000001A0000000000000001 /* DellCanvasSharedTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DellCanvasSharedTypes.h; sourceTree = "<group>"; };
 		2000001F0000000000000001 /* DellCanvasApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DellCanvasApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		200000200000000000000001 /* com.zacharyreilly.dellcanvas.driver.hid.dext */ = {isa = PBXFileReference; explicitFileType = "wrapper.driver-extension"; includeInIndex = 0; path = com.zacharyreilly.dellcanvas.driver.hid.dext; sourceTree = BUILT_PRODUCTS_DIR; };
+		200000200000000000000001 /* io.github.zbreilly.canvas27.dext.dext */ = {isa = PBXFileReference; explicitFileType = "wrapper.driver-extension"; includeInIndex = 0; path = io.github.zbreilly.canvas27.dext.dext; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -152,7 +152,7 @@
 			isa = PBXGroup;
 			children = (
 				2000001F0000000000000001 /* DellCanvasApp.app */,
-				200000200000000000000001 /* com.dellcanvas.driver.hid.dext */,
+				200000200000000000000001 /* io.github.zbreilly.canvas27.dext.dext */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -190,8 +190,8 @@
 			dependencies = (
 			);
 			name = DellCanvasHIDDriver;
-			productName = com.zacharyreilly.dellcanvas.driver.hid;
-			productReference = 200000200000000000000001 /* com.zacharyreilly.dellcanvas.driver.hid.dext */;
+			productName = io.github.zbreilly.canvas27.dext;
+			productReference = 200000200000000000000001 /* io.github.zbreilly.canvas27.dext.dext */;
 			productType = "com.apple.product-type.driver-extension";
 		};
 /* End PBXNativeTarget section */
@@ -289,7 +289,7 @@
 				DEVELOPMENT_TEAM = B7MRCR9852;
 				HEADER_SEARCH_PATHS = "$(SRCROOT)/Shared";
 				INFOPLIST_FILE = App/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zacharyreilly.dellcanvas.app;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.zbreilly.canvas27;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SWIFT_OBJC_BRIDGING_HEADER = "App/DellCanvasApp-Bridging-Header.h";
@@ -304,7 +304,7 @@
 				DEVELOPMENT_TEAM = B7MRCR9852;
 				HEADER_SEARCH_PATHS = "$(SRCROOT)/Shared";
 				INFOPLIST_FILE = App/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zacharyreilly.dellcanvas.app;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.zbreilly.canvas27;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SWIFT_OBJC_BRIDGING_HEADER = "App/DellCanvasApp-Bridging-Header.h";
@@ -325,8 +325,8 @@
 					"$(SRCROOT)/Driver",
 				);
 				INFOPLIST_FILE = Driver/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zacharyreilly.dellcanvas.driver.hid;
-				PRODUCT_NAME = com.zacharyreilly.dellcanvas.driver.hid;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.zbreilly.canvas27.dext;
+				PRODUCT_NAME = io.github.zbreilly.canvas27.dext;
 				SDKROOT = driverkit;
 			};
 			name = Debug;
@@ -345,8 +345,8 @@
 					"$(SRCROOT)/Driver",
 				);
 				INFOPLIST_FILE = Driver/Info.plist;
-				PRODUCT_BUNDLE_IDENTIFIER = com.zacharyreilly.dellcanvas.driver.hid;
-				PRODUCT_NAME = com.zacharyreilly.dellcanvas.driver.hid;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.zbreilly.canvas27.dext;
+				PRODUCT_NAME = io.github.zbreilly.canvas27.dext;
 				SDKROOT = driverkit;
 			};
 			name = Release;
