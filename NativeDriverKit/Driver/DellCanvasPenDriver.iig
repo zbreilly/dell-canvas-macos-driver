@@ -2,12 +2,12 @@
 #define DellCanvasPenDriver_h
 
 #include <Availability.h>
-#include <HIDDriverKit/IOUserHIDEventService.iig>
+#include <HIDDriverKit/IOUserHIDEventDriver.iig>
 
 struct DellCanvasCalibrationPayload;
 struct DellCanvasStatusPayload;
 
-class DellCanvasPenDriver : public IOUserHIDEventService
+class DellCanvasPenDriver : public IOUserHIDEventDriver
 {
 public:
     virtual bool init() override;
@@ -22,6 +22,7 @@ public:
 
 protected:
     virtual bool handleStart(IOService *provider) override LOCALONLY;
+    virtual bool postProcessElements(OSDictionary *properties) override LOCALONLY;
     virtual void handleReport(uint64_t timestamp,
                               uint8_t *report,
                               uint32_t reportLength,
