@@ -120,6 +120,27 @@ struct ContentView: View {
                 }
             }
 
+            HStack(spacing: 10) {
+                Button("Calibrate Stylus (5-Point)…") {
+                    manager.startStylusCalibration()
+                }
+                .disabled(!manager.penRemapActive)
+
+                Button("Reset Calibration") {
+                    manager.resetStylusCalibration()
+                }
+                .disabled(manager.stylusCalibration.isIdentity)
+
+                Text(manager.calibrationSummary)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Text("Live Pen Telemetry: \(manager.penTelemetry)")
+                .font(.system(.caption2, design: .monospaced))
+                .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+
             if let target = manager.selectedDisplay {
                 HStack {
                     Text("displayUUID:")

@@ -68,8 +68,8 @@ static void populatePenProperties(OSDictionary *dict, const char *uuid) {
     if (usagePage) { dict->setObject(kIOHIDPrimaryUsagePageKey, usagePage); usagePage->release(); }
     if (usage)     { dict->setObject(kIOHIDPrimaryUsageKey, usage); usage->release(); }
 
-    // Lower tip pressure threshold from Apple's 75% default to 1% so light strokes click & draw immediately
-    OSNumber *tipThresh = OSNumber::withNumber((uint64_t)1, 32);
+    // Lower tip pressure threshold from Apple's 75% default to 0% so light pen contact clicks & draws immediately
+    OSNumber *tipThresh = OSNumber::withNumber((uint64_t)0, 32);
     if (tipThresh) {
         dict->setObject(kIOHIDDigitizerTipThresholdKey, tipThresh);
         tipThresh->release();
@@ -99,6 +99,15 @@ bool DellCanvasPenDriver::handleStart(IOService *provider) {
         OSSafeReleaseNULL(props);
     }
 
+    // Set DigitizerTipThreshold=0 BEFORE super::handleStart so IOUserHIDEventDriver::setTipThreshold()
+    // does not lock onto Apple's default 75% pressure threshold!
+    OSDictionary *preProps = OSDictionary::withCapacity(4);
+    if (preProps) {
+        populatePenProperties(preProps, ivars->displayUUID);
+        SetProperties(preProps, SUPERDISPATCH);
+        preProps->release();
+    }
+
     // Delegate element parsing & full native IOHIDDigitizerCollection stylus/click event
     // dispatch to IOUserHIDEventDriver (do NOT set kIOHIDEventDriverHandlesReport).
     // Do NOT send Feature Report 0x02 to ISD-V4 (056a:4200) — it triggers bootloader mode (056a:0094).
@@ -106,6 +115,8 @@ bool DellCanvasPenDriver::handleStart(IOService *provider) {
 }
 
 bool DellCanvasPenDriver::postProcessElements(OSDictionary *properties) {
+    // Populate BEFORE super::postProcessElements so setTipThreshold() sees DigitizerTipThreshold=0
+    populatePenProperties(properties, ivars->displayUUID);
     if (!super::postProcessElements(properties)) {
         return false;
     }

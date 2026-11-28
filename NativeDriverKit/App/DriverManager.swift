@@ -54,17 +54,28 @@ final class DriverManager: NSObject, ObservableObject, OSSystemExtensionRequestD
     }
     @Published var penRemapActive: Bool = false
     @Published var penRemapStatus: String = "Checking Accessibility permission…"
+    @Published var penTelemetry: String = "No pen events yet"
+    @Published var stylusCalibration: StylusAffineCalibration = StylusAffineCalibration.load()
+    @Published var calibrationSummary: String = ""
 
     private let penMapper = PenScreenMapper()
+    private var activeCalibrationWindow: StylusCalibrationWindowController?
     private var pollTimer: Timer?
     private var reconfigRegistered = false
 
     override init() {
         super.init()
+        penMapper.calibration = stylusCalibration
+        calibrationSummary = stylusCalibration.isIdentity ? "Default (uncalibrated)" : "5-Point Calibrated ✓"
         penMapper.onStatusChanged = { [weak self] active, msg in
             Task { @MainActor in
                 self?.penRemapActive = active
                 self?.penRemapStatus = msg
+            }
+        }
+        penMapper.onTelemetry = { [weak self] info in
+            Task { @MainActor in
+                self?.penTelemetry = info
             }
         }
         refreshDisplays()
@@ -216,6 +227,53 @@ final class DriverManager: NSObject, ObservableObject, OSSystemExtensionRequestD
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
             NSWorkspace.shared.open(url)
         }
+    }
+
+    func startStylusCalibration() {
+        guard penMapper.start(promptForAccessibility: true) else { return }
+        activeCalibrationWindow?.cancel()
+
+        let targetID = selectedDisplay?.id ?? CGMainDisplayID()
+        let targetScreen = NSScreen.screens.first { screen in
+            guard let num = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber else { return false }
+            return CGDirectDisplayID(num.uint32Value) == targetID
+        } ?? NSScreen.main
+
+        guard let targetScreen else { return }
+
+        let ctrl = StylusCalibrationWindowController(
+            screen: targetScreen,
+            onComplete: { [weak self] cal, maxErrPx in
+                Task { @MainActor in
+                    guard let self else { return }
+                    self.penMapper.calibrationHandler = nil
+                    self.stylusCalibration = cal
+                    self.penMapper.calibration = cal
+                    cal.save()
+                    self.calibrationSummary = String(format: "5-Point Calibrated ✓ (%.1f px fit)", maxErrPx)
+                    self.activeCalibrationWindow = nil
+                }
+            },
+            onCancel: { [weak self] in
+                Task { @MainActor in
+                    self?.penMapper.calibrationHandler = nil
+                    self?.activeCalibrationWindow = nil
+                }
+            }
+        )
+
+        activeCalibrationWindow = ctrl
+        penMapper.calibrationHandler = { [weak ctrl] nx, ny, pressed, pressure in
+            ctrl?.handleRawStylusSample(nx: nx, ny: ny, pressed: pressed, pressure: pressure)
+        }
+        ctrl.show()
+    }
+
+    func resetStylusCalibration() {
+        stylusCalibration = .identity
+        penMapper.calibration = .identity
+        stylusCalibration.save()
+        calibrationSummary = "Default (uncalibrated)"
     }
 
     private func registerDisplayCallback() {

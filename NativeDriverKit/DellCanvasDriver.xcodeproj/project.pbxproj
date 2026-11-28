@@ -10,6 +10,7 @@
 		100000010000000000000001 /* DellCanvasApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000010000000000000001 /* DellCanvasApp.swift */; };
 		100000020000000000000001 /* DriverManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000020000000000000001 /* DriverManager.swift */; };
 		100000060000000000000001 /* PenScreenMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000080000000000000001 /* PenScreenMapper.swift */; };
+		100000070000000000000001 /* StylusCalibration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000090000000000000001 /* StylusCalibration.swift */; };
 		100000030000000000000001 /* SystemExtensions.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000030000000000000001 /* SystemExtensions.framework */; };
 		100000040000000000000001 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000040000000000000001 /* IOKit.framework */; };
 		100000050000000000000001 /* io.github.zbreilly.canvas27.dext.dext in Embed System Extensions */ = {isa = PBXBuildFile; fileRef = 200000200000000000000001 /* io.github.zbreilly.canvas27.dext.dext */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -56,6 +57,7 @@
 		200000060000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		200000070000000000000001 /* DellCanvasApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DellCanvasApp.entitlements; sourceTree = "<group>"; };
 		200000080000000000000001 /* PenScreenMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PenScreenMapper.swift; sourceTree = "<group>"; };
+		200000090000000000000001 /* StylusCalibration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StylusCalibration.swift; sourceTree = "<group>"; };
 		200000100000000000000001 /* DellCanvasUserClient.iig */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.iig; path = DellCanvasUserClient.iig; sourceTree = "<group>"; };
 		200000110000000000000001 /* DellCanvasTouchDriver.iig */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.iig; path = DellCanvasTouchDriver.iig; sourceTree = "<group>"; };
 		200000120000000000000001 /* DellCanvasPenDriver.iig */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.iig; path = DellCanvasPenDriver.iig; sourceTree = "<group>"; };
@@ -110,6 +112,7 @@
 				200000010000000000000001 /* DellCanvasApp.swift */,
 				200000020000000000000001 /* DriverManager.swift */,
 				200000080000000000000001 /* PenScreenMapper.swift */,
+				200000090000000000000001 /* StylusCalibration.swift */,
 				200000050000000000000001 /* DellCanvasApp-Bridging-Header.h */,
 				200000060000000000000001 /* Info.plist */,
 				200000070000000000000001 /* DellCanvasApp.entitlements */,
@@ -234,6 +237,7 @@
 				100000010000000000000001 /* DellCanvasApp.swift in Sources */,
 				100000020000000000000001 /* DriverManager.swift in Sources */,
 				100000060000000000000001 /* PenScreenMapper.swift in Sources */,
+				100000070000000000000001 /* StylusCalibration.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
