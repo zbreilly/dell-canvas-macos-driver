@@ -1,0 +1,387 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		100000010000000000000001 /* DellCanvasApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000010000000000000001 /* DellCanvasApp.swift */; };
+		100000020000000000000001 /* DriverManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000020000000000000001 /* DriverManager.swift */; };
+		100000030000000000000001 /* SystemExtensions.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000030000000000000001 /* SystemExtensions.framework */; };
+		100000040000000000000001 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000040000000000000001 /* IOKit.framework */; };
+		100000050000000000000001 /* com.dellcanvas.driver.hid.dext in Embed System Extensions */ = {isa = PBXBuildFile; fileRef = 200000200000000000000001 /* com.dellcanvas.driver.hid.dext */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		100000100000000000000001 /* DellCanvasUserClient.iig in Sources */ = {isa = PBXBuildFile; fileRef = 200000100000000000000001 /* DellCanvasUserClient.iig */; };
+		100000110000000000000001 /* DellCanvasTouchDriver.iig in Sources */ = {isa = PBXBuildFile; fileRef = 200000110000000000000001 /* DellCanvasTouchDriver.iig */; };
+		100000120000000000000001 /* DellCanvasPenDriver.iig in Sources */ = {isa = PBXBuildFile; fileRef = 200000120000000000000001 /* DellCanvasPenDriver.iig */; };
+		100000130000000000000001 /* DellCanvasUserClient.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 200000130000000000000001 /* DellCanvasUserClient.cpp */; };
+		100000140000000000000001 /* DellCanvasTouchDriver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 200000140000000000000001 /* DellCanvasTouchDriver.cpp */; };
+		100000150000000000000001 /* DellCanvasPenDriver.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 200000150000000000000001 /* DellCanvasPenDriver.cpp */; };
+		100000160000000000000001 /* DriverKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000160000000000000001 /* DriverKit.framework */; };
+		100000170000000000000001 /* HIDDriverKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000170000000000000001 /* HIDDriverKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		300000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 900000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 700000020000000000000001;
+			remoteInfo = DellCanvasHIDDriver;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		400000010000000000000001 /* Embed System Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Library/SystemExtensions";
+			dstSubfolderSpec = 16;
+			files = (
+				100000050000000000000001 /* com.dellcanvas.driver.hid.dext in Embed System Extensions */,
+			);
+			name = "Embed System Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		200000010000000000000001 /* DellCanvasApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DellCanvasApp.swift; sourceTree = "<group>"; };
+		200000020000000000000001 /* DriverManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriverManager.swift; sourceTree = "<group>"; };
+		200000030000000000000001 /* SystemExtensions.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemExtensions.framework; path = System/Library/Frameworks/SystemExtensions.framework; sourceTree = SDKROOT; };
+		200000040000000000000001 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
+		200000050000000000000001 /* DellCanvasApp-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "DellCanvasApp-Bridging-Header.h"; sourceTree = "<group>"; };
+		200000060000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		200000070000000000000001 /* DellCanvasApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DellCanvasApp.entitlements; sourceTree = "<group>"; };
+		200000100000000000000001 /* DellCanvasUserClient.iig */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.iig; path = DellCanvasUserClient.iig; sourceTree = "<group>"; };
+		200000110000000000000001 /* DellCanvasTouchDriver.iig */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.iig; path = DellCanvasTouchDriver.iig; sourceTree = "<group>"; };
+		200000120000000000000001 /* DellCanvasPenDriver.iig */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.iig; path = DellCanvasPenDriver.iig; sourceTree = "<group>"; };
+		200000130000000000000001 /* DellCanvasUserClient.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DellCanvasUserClient.cpp; sourceTree = "<group>"; };
+		200000140000000000000001 /* DellCanvasTouchDriver.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DellCanvasTouchDriver.cpp; sourceTree = "<group>"; };
+		200000150000000000000001 /* DellCanvasPenDriver.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DellCanvasPenDriver.cpp; sourceTree = "<group>"; };
+		200000160000000000000001 /* DriverKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = DriverKit.framework; path = System/DriverKit/System/Library/Frameworks/DriverKit.framework; sourceTree = SDKROOT; };
+		200000170000000000000001 /* HIDDriverKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HIDDriverKit.framework; path = System/DriverKit/System/Library/Frameworks/HIDDriverKit.framework; sourceTree = SDKROOT; };
+		200000180000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		200000190000000000000001 /* DellCanvasHIDDriver.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DellCanvasHIDDriver.entitlements; sourceTree = "<group>"; };
+		2000001A0000000000000001 /* DellCanvasSharedTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DellCanvasSharedTypes.h; sourceTree = "<group>"; };
+		2000001F0000000000000001 /* DellCanvasApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DellCanvasApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		200000200000000000000001 /* com.zacharyreilly.dellcanvas.driver.hid.dext */ = {isa = PBXFileReference; explicitFileType = "wrapper.driver-extension"; includeInIndex = 0; path = com.zacharyreilly.dellcanvas.driver.hid.dext; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		500000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000030000000000000001 /* SystemExtensions.framework in Frameworks */,
+				100000040000000000000001 /* IOKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		500000020000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000160000000000000001 /* DriverKit.framework in Frameworks */,
+				100000170000000000000001 /* HIDDriverKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		600000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				600000020000000000000001 /* App */,
+				600000030000000000000001 /* Driver */,
+				600000040000000000000001 /* Shared */,
+				600000050000000000000001 /* Frameworks */,
+				600000060000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		600000020000000000000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				200000010000000000000001 /* DellCanvasApp.swift */,
+				200000020000000000000001 /* DriverManager.swift */,
+				200000050000000000000001 /* DellCanvasApp-Bridging-Header.h */,
+				200000060000000000000001 /* Info.plist */,
+				200000070000000000000001 /* DellCanvasApp.entitlements */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		600000030000000000000001 /* Driver */ = {
+			isa = PBXGroup;
+			children = (
+				200000100000000000000001 /* DellCanvasUserClient.iig */,
+				200000110000000000000001 /* DellCanvasTouchDriver.iig */,
+				200000120000000000000001 /* DellCanvasPenDriver.iig */,
+				200000130000000000000001 /* DellCanvasUserClient.cpp */,
+				200000140000000000000001 /* DellCanvasTouchDriver.cpp */,
+				200000150000000000000001 /* DellCanvasPenDriver.cpp */,
+				200000180000000000000001 /* Info.plist */,
+				200000190000000000000001 /* DellCanvasHIDDriver.entitlements */,
+			);
+			path = Driver;
+			sourceTree = "<group>";
+		};
+		600000040000000000000001 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				2000001A0000000000000001 /* DellCanvasSharedTypes.h */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		600000050000000000000001 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				200000030000000000000001 /* SystemExtensions.framework */,
+				200000040000000000000001 /* IOKit.framework */,
+				200000160000000000000001 /* DriverKit.framework */,
+				200000170000000000000001 /* HIDDriverKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		600000060000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2000001F0000000000000001 /* DellCanvasApp.app */,
+				200000200000000000000001 /* com.dellcanvas.driver.hid.dext */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		700000010000000000000001 /* DellCanvasApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 800000020000000000000001 /* Build configuration list for PBXNativeTarget "DellCanvasApp" */;
+			buildPhases = (
+				750000010000000000000001 /* Sources */,
+				500000010000000000000001 /* Frameworks */,
+				400000010000000000000001 /* Embed System Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				760000010000000000000001 /* PBXTargetDependency */,
+			);
+			name = DellCanvasApp;
+			productName = DellCanvasApp;
+			productReference = 2000001F0000000000000001 /* DellCanvasApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		700000020000000000000001 /* DellCanvasHIDDriver */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 800000030000000000000001 /* Build configuration list for PBXNativeTarget "DellCanvasHIDDriver" */;
+			buildPhases = (
+				750000020000000000000001 /* Sources */,
+				500000020000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DellCanvasHIDDriver;
+			productName = com.zacharyreilly.dellcanvas.driver.hid;
+			productReference = 200000200000000000000001 /* com.zacharyreilly.dellcanvas.driver.hid.dext */;
+			productType = "com.apple.product-type.driver-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		900000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 800000010000000000000001 /* Build configuration list for PBXProject "DellCanvasDriver" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 600000010000000000000001;
+			productRefGroup = 600000060000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				700000010000000000000001 /* DellCanvasApp */,
+				700000020000000000000001 /* DellCanvasHIDDriver */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		750000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000010000000000000001 /* DellCanvasApp.swift in Sources */,
+				100000020000000000000001 /* DriverManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		750000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000100000000000000001 /* DellCanvasUserClient.iig in Sources */,
+				100000110000000000000001 /* DellCanvasTouchDriver.iig in Sources */,
+				100000120000000000000001 /* DellCanvasPenDriver.iig in Sources */,
+				100000130000000000000001 /* DellCanvasUserClient.cpp in Sources */,
+				100000140000000000000001 /* DellCanvasTouchDriver.cpp in Sources */,
+				100000150000000000000001 /* DellCanvasPenDriver.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		760000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 700000020000000000000001 /* DellCanvasHIDDriver */;
+			targetProxy = 300000010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		810000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		810000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		820000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = App/DellCanvasApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = B7MRCR9852;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Shared";
+				INFOPLIST_FILE = App/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zacharyreilly.dellcanvas.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "App/DellCanvasApp-Bridging-Header.h";
+			};
+			name = Debug;
+		};
+		820000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = App/DellCanvasApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = B7MRCR9852;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Shared";
+				INFOPLIST_FILE = App/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zacharyreilly.dellcanvas.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "App/DellCanvasApp-Bridging-Header.h";
+			};
+			name = Release;
+		};
+		830000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Driver/DellCanvasHIDDriver.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = B7MRCR9852;
+				DRIVERKIT_DEPLOYMENT_TARGET = 21.0;
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Shared",
+					"$(SRCROOT)/Driver",
+				);
+				INFOPLIST_FILE = Driver/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zacharyreilly.dellcanvas.driver.hid;
+				PRODUCT_NAME = com.zacharyreilly.dellcanvas.driver.hid;
+				SDKROOT = driverkit;
+			};
+			name = Debug;
+		};
+		830000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Driver/DellCanvasHIDDriver.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = B7MRCR9852;
+				DRIVERKIT_DEPLOYMENT_TARGET = 21.0;
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/Shared",
+					"$(SRCROOT)/Driver",
+				);
+				INFOPLIST_FILE = Driver/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zacharyreilly.dellcanvas.driver.hid;
+				PRODUCT_NAME = com.zacharyreilly.dellcanvas.driver.hid;
+				SDKROOT = driverkit;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		800000010000000000000001 /* Build configuration list for PBXProject "DellCanvasDriver" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				810000010000000000000001 /* Debug */,
+				810000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		800000020000000000000001 /* Build configuration list for PBXNativeTarget "DellCanvasApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				820000010000000000000001 /* Debug */,
+				820000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		800000030000000000000001 /* Build configuration list for PBXNativeTarget "DellCanvasHIDDriver" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				830000010000000000000001 /* Debug */,
+				830000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 900000010000000000000001 /* Project object */;
+}

@@ -1,0 +1,32 @@
+#ifndef DellCanvasPenDriver_h
+#define DellCanvasPenDriver_h
+
+#include <Availability.h>
+#include <HIDDriverKit/IOUserHIDEventService.iig>
+
+struct DellCanvasCalibrationPayload;
+struct DellCanvasStatusPayload;
+
+class DellCanvasPenDriver : public IOUserHIDEventService
+{
+public:
+    virtual bool init() override;
+    virtual void free() override;
+    virtual kern_return_t Start(IOService *provider) override;
+    virtual kern_return_t Stop(IOService *provider) override;
+    virtual kern_return_t NewUserClient(uint32_t type, IOUserClient **userClient) override;
+
+    virtual kern_return_t UpdateDisplayUUID(const char *uuid) LOCALONLY;
+    virtual kern_return_t UpdateCalibration(const DellCanvasCalibrationPayload *cal) LOCALONLY;
+    virtual void FillStatus(DellCanvasStatusPayload *outStatus) LOCALONLY;
+
+protected:
+    virtual bool handleStart(IOService *provider) override LOCALONLY;
+    virtual void handleReport(uint64_t timestamp,
+                              uint8_t *report,
+                              uint32_t reportLength,
+                              IOHIDReportType type,
+                              uint32_t reportID) override LOCALONLY;
+};
+
+#endif /* DellCanvasPenDriver_h */

@@ -1,0 +1,18 @@
+# Build outputs & Xcode clutter
+build/
+DerivedData/
+*.xcarchive
+*.dSYM
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.o
+*.d
+
+# macOS metadata & AppleDouble files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
