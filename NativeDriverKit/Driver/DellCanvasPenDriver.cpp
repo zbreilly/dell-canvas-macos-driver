@@ -61,6 +61,13 @@ static void populatePenProperties(OSDictionary *dict, const char *uuid) {
 
     dict->setObject("DisplayIntegrated", kOSBooleanTrue);
 
+    // Override ISD-V4's boot-mouse PrimaryUsagePage (1:2) to Digitizer Pen (13:2)
+    // so macOS binds it via displayUUID to Dell KV2718D just like CoolTouch.
+    OSNumber *usagePage = OSNumber::withNumber((uint64_t)kHIDPage_Digitizer, 32);
+    OSNumber *usage = OSNumber::withNumber((uint64_t)kHIDUsage_Dig_Pen, 32);
+    if (usagePage) { dict->setObject(kIOHIDPrimaryUsagePageKey, usagePage); usagePage->release(); }
+    if (usage)     { dict->setObject(kIOHIDPrimaryUsageKey, usage); usage->release(); }
+
     // Lower tip pressure threshold from Apple's 75% default to 1% so light strokes click & draw immediately
     OSNumber *tipThresh = OSNumber::withNumber((uint64_t)1, 32);
     if (tipThresh) {
