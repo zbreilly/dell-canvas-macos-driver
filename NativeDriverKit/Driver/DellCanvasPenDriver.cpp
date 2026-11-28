@@ -139,22 +139,11 @@ bool DellCanvasPenDriver::handleStart(IOService *provider) {
         serviceProps->release();
     }
 
-    // Switch Wacom ISD-V4 out of boot mouse mode into full pen report mode (Feature Report 0x02 = [0x02, 0x02])
-    if (ivars->interface) {
-        IOBufferMemoryDescriptor *featBuf = nullptr;
-        if (IOBufferMemoryDescriptor::Create(kIOMemoryDirectionOut, 2, 0, &featBuf) == kIOReturnSuccess && featBuf) {
-            uint64_t addr = 0;
-            uint64_t len = 0;
-            if (featBuf->Map(0, 0, 0, 0, &addr, &len) == kIOReturnSuccess && len >= 2) {
-                uint8_t *bytes = reinterpret_cast<uint8_t *>(addr);
-                bytes[0] = 0x02;
-                bytes[1] = 0x02;
-                kern_return_t sret = ivars->interface->SetReport(featBuf, kIOHIDReportTypeFeature, 0x02, 0);
-                os_log(OS_LOG_DEFAULT, LOG_PREFIX ": Wacom ISD-V4 mode feature report returned 0x%x", sret);
-            }
-            featBuf->release();
-        }
-    }
+    // NOTE: Do NOT send Feature Report 0x02 to Wacom ISD-V4 (056a:4200) — on ISD-V4
+    // Feature Report 0x02 triggers firmware bootloader mode (PID 0x0094).
+    // Default Report ID 0x02 already provides full 29837x16783 coordinates, 4096-level
+    // pressure, +/-90 deg tilt, hover, eraser, and barrel switches; handleReport also
+    // accepts Report ID 0x11 automatically if active.
 
     return super::handleStart(provider);
 }

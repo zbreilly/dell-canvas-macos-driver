@@ -188,15 +188,9 @@ public final class HIDController {
         return false
     }
 
-    /// Sends Wacom ISD-V4 Feature Report 0x02 = [0x02, 0x02] to switch from boot mouse mode to full pen mode.
+    /// Do NOT send Feature Report 0x02 to Wacom ISD-V4 (056a:4200): it triggers bootloader mode (PID 0x0094).
+    /// Default Report ID 0x02 already provides full 29837x16783 coordinates, 4096-level pressure, and tilt.
     private func enableWacomPenMode(_ device: IOHIDDevice) -> Bool {
-        var report: [UInt8] = [0x02, 0x02]
-        let ret = IOHIDDeviceSetReport(device, kIOHIDReportTypeFeature, CFIndex(0x02), &report, report.count)
-        if ret == kIOReturnSuccess {
-            log("Wacom ISD-V4 switched to full pen report mode (feature report 0x02 = 0x02).")
-            return true
-        }
-        log(String(format: "Wacom ISD-V4 feature report 0x02 returned 0x%08x (will accept default pen reports).", UInt32(bitPattern: ret)))
         return false
     }
 
