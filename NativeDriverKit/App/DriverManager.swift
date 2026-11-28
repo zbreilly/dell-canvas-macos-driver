@@ -42,17 +42,39 @@ final class DriverManager: NSObject, ObservableObject, OSSystemExtensionRequestD
     @Published var touchStatus = DriverServiceStatus()
     @Published var penStatus = DriverServiceStatus()
 
+    @Published var penRemapEnabled: Bool = true {
+        didSet {
+            penMapper.enabled = penRemapEnabled
+            if penRemapEnabled {
+                _ = penMapper.start(promptForAccessibility: false)
+            } else {
+                penMapper.stop()
+            }
+        }
+    }
+    @Published var penRemapActive: Bool = false
+    @Published var penRemapStatus: String = "Checking Accessibility permission…"
+
+    private let penMapper = PenScreenMapper()
     private var pollTimer: Timer?
     private var reconfigRegistered = false
 
     override init() {
         super.init()
+        penMapper.onStatusChanged = { [weak self] active, msg in
+            Task { @MainActor in
+                self?.penRemapActive = active
+                self?.penRemapStatus = msg
+            }
+        }
         refreshDisplays()
         registerDisplayCallback()
+        _ = penMapper.start(promptForAccessibility: true)
         startPollingDriverStatus()
     }
 
     deinit {
+        penMapper.stop()
         pollTimer?.invalidate()
         if reconfigRegistered {
             let ptr = Unmanaged.passUnretained(self).toOpaque()
@@ -179,7 +201,21 @@ final class DriverManager: NSObject, ObservableObject, OSSystemExtensionRequestD
         if selectedDisplayID == 0 || !list.contains(where: { $0.id == selectedDisplayID }) {
             selectedDisplayID = (list.first(where: { $0.isDellCanvas }) ?? list.first)?.id ?? 0
         }
+        updatePenMapperBounds()
         syncDisplayUUIDToDrivers()
+    }
+
+    func updatePenMapperBounds() {
+        let mainBounds = CGDisplayBounds(CGMainDisplayID())
+        let targetBounds = selectedDisplay?.bounds ?? mainBounds
+        penMapper.updateBounds(source: mainBounds, target: targetBounds)
+    }
+
+    func requestAccessibilityForPenMap() {
+        _ = penMapper.start(promptForAccessibility: true)
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+            NSWorkspace.shared.open(url)
+        }
     }
 
     private func registerDisplayCallback() {
@@ -221,7 +257,11 @@ final class DriverManager: NSObject, ObservableObject, OSSystemExtensionRequestD
     private func startPollingDriverStatus() {
         pollTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] _ in
             Task { @MainActor in
-                self?.refreshDriverStatus()
+                guard let self else { return }
+                self.refreshDriverStatus()
+                if self.penRemapEnabled && !self.penRemapActive && AXIsProcessTrusted() {
+                    _ = self.penMapper.start(promptForAccessibility: false)
+                }
             }
         }
     }

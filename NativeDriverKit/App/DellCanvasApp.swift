@@ -99,7 +99,25 @@ struct ContentView: View {
                 }
             }
             .onChange(of: manager.selectedDisplayID) {
+                manager.updatePenMapperBounds()
                 manager.syncDisplayUUIDToDrivers()
+            }
+
+            Toggle("Map Pen (Wacom ISD-V4) to Selected Monitor", isOn: $manager.penRemapEnabled)
+            HStack(spacing: 8) {
+                Circle()
+                    .fill(manager.penRemapActive ? Color.green : Color.orange)
+                    .frame(width: 8, height: 8)
+                Text(manager.penRemapStatus)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                if !manager.penRemapActive && manager.penRemapEnabled {
+                    Button("Grant Accessibility…") {
+                        manager.requestAccessibilityForPenMap()
+                    }
+                    .controlSize(.small)
+                }
             }
 
             if let target = manager.selectedDisplay {
