@@ -4,9 +4,5 @@
 <dict>
     <key>com.apple.developer.system-extension.install</key>
     <true/>
-    <key>com.apple.developer.driverkit.userclient-access</key>
-    <array>
-        <string>io.github.zbreilly.canvas27.dext</string>
-    </array>
 </dict>
 </plist>
